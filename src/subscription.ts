@@ -142,8 +142,23 @@ export const setupSubscription = async (
   try {
     logger.debug("Setting up subscription");
     const client = createClient({
-      url: `wss://platform.hiloenergie.com/api/digital-twin/v3/graphql?access_token=${getAccessToken()}`,
+      // Evaluated on every (re)connect so the current access token is used;
+      // the token expires after ~1h and is refreshed in hiloApi.
+      url: () =>
+        `wss://platform.hiloenergie.com/api/digital-twin/v3/graphql?access_token=${getAccessToken()}`,
       retryAttempts: Infinity,
+      // The default only retries close events; a handshake failure such as
+      // a 401 with an expired token is an ErrorEvent and would stop for good.
+      shouldRetry: () => true,
+      // Exponential backoff capped at 60s (the default is uncapped).
+      retryWait: async (retries) => {
+        const delay = Math.min(2 ** retries * 1000, 60_000);
+        const jitter = Math.floor(Math.random() * 2700 + 300);
+        logger.debug(
+          `GraphQL subscription reconnecting (attempt ${retries + 1})`,
+        );
+        await new Promise((resolve) => setTimeout(resolve, delay + jitter));
+      },
       webSocketImpl: WebSocket,
     });
 
