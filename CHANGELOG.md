@@ -1,3 +1,23 @@
+# v7.0.3 (Sun Nov 29 2026)
+
+#### 🐛 Bug Fix
+
+- Reconnect GraphQL subscription with a fresh token after expiry [#131](https://github.com/SanterreJo/homebridge-hilo/pull/131) ([@SanterreJo](https://github.com/SanterreJo))
+
+#### 🔩 Dependency Updates
+
+- Bump the patch_minor group with 3 updates [#129](https://github.com/SanterreJo/homebridge-hilo/pull/129) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+- Bump typescript from 6.0.3 to 7.0.2 [#128](https://github.com/SanterreJo/homebridge-hilo/pull/128) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+- Bump the patch_minor group with 15 updates [#127](https://github.com/SanterreJo/homebridge-hilo/pull/127) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+- Bump actions/setup-node from 6 to 7 [#126](https://github.com/SanterreJo/homebridge-hilo/pull/126) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+
+#### Authors: 2
+
+- [@dependabot[bot]](https://github.com/dependabot[bot])
+- Jonathan Santerre ([@SanterreJo](https://github.com/SanterreJo))
+
+---
+
 # v7.0.1 (Fri Apr 24 2026)
 
 #### 🐛 Bug Fix
